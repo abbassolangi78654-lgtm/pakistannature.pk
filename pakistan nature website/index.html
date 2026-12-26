@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore Pakistan's Natural Beauty</title>
+  <meta name="description" content="Mountains, valleys, deserts and coastline: a guide to the natural landscapes of Pakistan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { forest: '#14392b', glacier: '#4f9fc0', ice: '#e6f2f6', sand: '#eadbc0', snow: '#fdfcf9', ink: '#1d2a25' },
+        fontFamily: { display: ['Fraunces', 'Georgia', 'serif'], body: ['"Source Sans 3"', 'system-ui', 'sans-serif'] }
+      } }
+    };
+  </script>
+  <style>
+    section[id] { scroll-margin-top: 4.5rem; }
+    .glass { background: rgba(255,255,255,.16); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.35); }
+    .photo { background: linear-gradient(150deg, #4f9fc0, #14392b 70%); }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+    .fade-in { animation: rise .8s ease both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    :focus-visible { outline: 3px solid #4f9fc0; outline-offset: 3px; }
+    dialog::backdrop { background: rgba(8,24,18,.8); }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } .fade-in { animation: none; } }
+  </style>
+</head>
+<body class="bg-snow text-ink font-body text-lg leading-relaxed">
+
+  <!-- ===== Navigation ===== -->
+  <header class="fixed inset-x-0 top-0 z-40 bg-forest/80 backdrop-blur text-snow">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4" aria-label="Main">
+      <a href="#home" class="font-display text-xl font-bold">Explore Pakistan</a>
+      <button id="menuBtn" class="md:hidden rounded border border-snow/40 px-3 py-1" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul id="menu" class="hidden absolute inset-x-0 top-full bg-forest px-5 pb-4 md:static md:flex md:gap-7 md:bg-transparent md:p-0">
+        <li><a class="block py-2 hover:text-sand md:py-0" href="#destinations">Destinations</a></li>
+        <li><a class="block py-2 hover:text-sand md:py-0" href="#ecosystems">Ecosystems</a></li>
+        <li><a class="block py-2 hover:text-sand md:py-0" href="#gallery">Gallery</a></li>
+        <li><a class="block py-2 hover:text-sand md:py-0" href="#guide">Travel guide</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== 1. Hero ===== -->
+    <section id="home" class="photo relative flex min-h-screen items-end overflow-hidden">
+      <img data-file="In the middle of Attabad Lake, Hunza Valley, Pakistan. Passu cones in the background.jpg" data-width="3840"
+           alt="Attabad Lake in Hunza with the Passu Cones behind it" class="absolute inset-0">
+      <div class="absolute inset-0 bg-gradient-to-t from-forest via-forest/30 to-black/20"></div>
+      <div class="fade-in relative mx-auto w-full max-w-6xl px-5 pb-20 pt-32 text-snow">
+        <h1 class="max-w-4xl font-display text-4xl font-bold leading-tight sm:text-6xl lg:text-7xl">Discover the Untamed Beauty of Pakistan</h1>
+        <p class="mt-5 max-w-xl text-xl">From the ice of the Karakoram to the warm shores of the Arabian Sea.</p>
+        <a href="#destinations" class="mt-8 inline-block rounded-full bg-sand px-8 py-4 font-bold text-forest transition hover:bg-snow">Start Exploring</a>
+      </div>
+    </section>
+
+    <!-- ===== 2. Featured destinations (cards built from data below) ===== -->
+    <section id="destinations" class="mx-auto max-w-6xl px-5 py-24">
+      <h2 class="reveal font-display text-4xl font-bold text-forest sm:text-5xl">Featured destinations</h2>
+      <p class="reveal mt-3 max-w-xl">Six places that show how much the land changes across one country.</p>
+      <div id="cards" class="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- ===== 3. Ecosystems (tabs) ===== -->
+    <section id="ecosystems" class="bg-forest py-24 text-snow">
+      <div class="mx-auto max-w-6xl px-5">
+        <h2 class="reveal font-display text-4xl font-bold sm:text-5xl">Diverse ecosystems</h2>
+        <div id="tabs" role="tablist" aria-label="Ecosystems" class="mt-8 flex flex-wrap gap-3"></div>
+        <div id="panel" role="tabpanel" tabindex="0" class="photo relative mt-8 flex min-h-[30rem] items-end overflow-hidden rounded-3xl"></div>
+      </div>
+    </section>
+
+    <!-- ===== 4. Gallery ===== -->
+    <section id="gallery" class="mx-auto max-w-6xl px-5 py-24">
+      <h2 class="reveal font-display text-4xl font-bold text-forest sm:text-5xl">Four seasons and more places</h2>
+      <div id="filters" class="mt-8 flex flex-wrap gap-3" aria-label="Filter photos"></div>
+      <div id="masonry" class="mt-8 columns-1 gap-5 sm:columns-2 lg:columns-3"></div>
+    </section>
+
+    <!-- ===== 5. Guide ===== -->
+    <section id="guide" class="bg-sand py-24">
+      <div class="mx-auto max-w-6xl px-5">
+        <h2 class="reveal font-display text-4xl font-bold text-forest sm:text-5xl">Best time to visit</h2>
+        <div class="reveal mt-10 overflow-x-auto rounded-2xl bg-snow">
+          <table class="w-full min-w-[34rem] text-left">
+            <thead class="bg-ice text-forest"><tr><th class="p-4">Region</th><th class="p-4">Best months</th><th class="p-4">What you get</th></tr></thead>
+            <tbody class="divide-y divide-sand">
+              <tr><th class="p-4">Hunza and Skardu</th><td class="p-4">Late March to April</td><td class="p-4">Apricot and cherry blossom</td></tr>
+              <tr><th class="p-4">High valleys, lakes and treks</th><td class="p-4">June to September</td><td class="p-4">Open passes and green meadows</td></tr>
+              <tr><th class="p-4">Northern valleys</th><td class="p-4">October to early November</td><td class="p-4">Autumn colour and clear skies</td></tr>
+              <tr><th class="p-4">Thar, Cholistan and the coast</th><td class="p-4">November to February</td><td class="p-4">Mild days, away from the summer heat</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="reveal mt-16 font-display text-3xl font-bold text-forest">Travel tips</h3>
+        <div class="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-2">
+          <div class="reveal"><h4 class="font-bold">Check roads before you leave</h4><p>Snow closes high passes in winter, and monsoon rain can cause landslides in July and August. Keep a spare day in your plan.</p></div>
+          <div class="reveal"><h4 class="font-bold">Climb slowly</h4><p>Many sites sit above 3,000 m. Give yourself time to acclimatise, and go down if you feel unwell.</p></div>
+          <div class="reveal"><h4 class="font-bold">Check permits and safety advice</h4><p>Some areas, including parts of Balochistan and the northern border regions, have security concerns or entry rules. Read current official advisories first.</p></div>
+          <div class="reveal"><h4 class="font-bold">Carry cash and layers</h4><p>ATMs and mobile signal are patchy in remote areas. Mountain nights are cold even in summer.</p></div>
+          <div class="reveal"><h4 class="font-bold">Respect local customs</h4><p>Dress modestly and ask before photographing people.</p></div>
+          <div class="reveal"><h4 class="font-bold">Leave no trace</h4><p>Take your rubbish back with you, especially around lakes, meadows and beaches.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 6. Footer ===== -->
+  <footer class="bg-forest text-snow">
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-3">
+      <div>
+        <p class="font-display text-2xl font-bold">Explore Pakistan</p>
+        <div class="mt-5 flex gap-3">
+          <!-- Replace these with your own profile links -->
+          <a href="https://www.instagram.com/" aria-label="Instagram" class="glass rounded-full p-3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="https://www.facebook.com/" aria-label="Facebook" class="glass rounded-full p-3"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V5h-3c-2.8 0-4 1.8-4 4v2H7v4h3v7h4v-7h3l1-4h-4V9.5c0-.3.2-.5.5-.5z"/></svg></a>
+          <a href="https://www.youtube.com/" aria-label="YouTube" class="glass rounded-full p-3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="space-y-2">
+          <li><a href="#destinations" class="hover:text-sand">Destinations</a></li>
+          <li><a href="#ecosystems" class="hover:text-sand">Ecosystems</a></li>
+          <li><a href="#gallery" class="hover:text-sand">Gallery</a></li>
+          <li><a href="#guide" class="hover:text-sand">Travel guide</a></li>
+        </ul>
+      </nav>
+      <form id="newsletter">
+        <label for="email" class="font-bold">Get the newsletter</label>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <input id="email" type="email" required placeholder="you@example.com" class="min-w-0 flex-1 rounded-full px-4 py-3 text-ink">
+          <button class="rounded-full bg-sand px-6 py-3 font-bold text-forest">Subscribe</button>
+        </div>
+        <p id="formMsg" role="status" class="mt-3 text-base text-sand"></p>
+      </form>
+    </div>
+    <div class="mx-auto max-w-6xl border-t border-snow/20 px-5 py-6 text-base">
+      <p class="font-bold">Photo sources (Wikimedia Commons; see each page for author and licence)</p>
+      <ul id="credits" class="mt-2 space-y-1 text-sm text-snow/75"></ul>
+    </div>
+  </footer>
+
+  <dialog id="modal" class="w-[min(42rem,92vw)] overflow-hidden rounded-3xl bg-snow p-0 text-ink">
+    <div class="photo aspect-video"><img id="mImg" alt=""></div>
+    <div class="p-6">
+      <h3 id="mTitle" class="font-display text-3xl font-bold text-forest"></h3>
+      <p id="mText" class="mt-2"></p>
+      <p id="mInfo" class="mt-3 font-semibold"></p>
+      <form method="dialog"><button class="mt-5 rounded-full bg-forest px-6 py-3 font-bold text-snow">Close</button></form>
+    </div>
+  </dialog>
+
+<script>
+// ===== Data: edit these to change content or swap in your own photos =====
+const destinations = [
+  { name: 'Hunza Valley', region: 'Gilgit-Baltistan', file: 'Passu Cones, Upper Hunza, Gilgit Baltistan.jpg',
+    short: 'Terraced orchards and the sharp spires of the Passu Cones.', info: 'Base: Karimabad. Best in blossom or autumn.' },
+  { name: 'Fairy Meadows', region: 'Gilgit-Baltistan', file: 'Nanga Parbat from Fairy Meadow.jpg',
+    short: 'A pine-ringed meadow facing Nanga Parbat.', info: 'Reached by jeep from Raikot Bridge, then on foot. Best June to September.' },
+  { name: 'Skardu', region: 'Baltistan', file: 'Upper Kachura Lake, Skardu Gilgit Baltistan Pakistan.jpg',
+    short: 'Clear lakes, a cold desert and the gateway to K2.', info: 'See Upper Kachura Lake and the Deosai Plains. Best April to October.' },
+  { name: 'Swat Valley', region: 'Khyber Pakhtunkhwa', file: 'Mahodand Lake, Kalam, Swat, Pakistan.jpg',
+    short: 'River valleys, deodar forest and alpine lakes above Kalam.', info: 'Mahodand Lake is a jeep ride from Kalam. Best May to September.' },
+  { name: 'Hingol National Park', region: 'Balochistan', file: 'Princess of Hope, Hingol National Park.jpg',
+    short: 'Wind-carved rock figures and mud volcanoes by the sea.', info: 'On the Makran Coastal Highway. Best November to February.' },
+  { name: 'Saif-ul-Malook', region: 'Kaghan Valley', file: 'Fairy Tale Lake Saif ul Muluk.jpg',
+    short: 'A high lake under Malika Parbat, rich in folklore.', info: 'About 3,200 m, reached from Naran. The road usually opens in early summer.' }
+];
+
+const ecosystems = [
+  { name: 'Snow-capped peaks', file: 'K2 from Concordia.JPG', text: 'K2 (8,611 m) and Nanga Parbat (8,126 m) anchor some of the highest country on Earth, fed by long glaciers.' },
+  { name: 'Lush valleys', file: 'Kalam in Swat Pakistan G.jpg', text: 'Swat, Kaghan and Neelum hold conifer forests, fast rivers and summer pasture.' },
+  { name: 'Deserts', file: 'Desert tharparkar.jpg', text: 'Thar in Sindh and Cholistan in Punjab: dunes, hardy shrubs and villages that turn green after the monsoon.' },
+  { name: 'Coastal beauty', file: 'Kund Malir Beach, Balochistan.jpg', text: 'At Kund Malir and Gwadar, bare cliffs drop to quiet beaches along the Arabian Sea.' }
+];
+
+const gallery = [
+  { season: 'Spring', file: 'Spring Blossoms in Hunza 3.jpg', caption: 'Blossom in Hunza' },
+  { season: 'Summer', file: 'Nanga Parbat from reflection lake, fairy meadows.jpg', caption: 'Reflection lake, Fairy Meadows' },
+  { season: 'Autumn', file: "An autumnal view of Skardu's skyline.jpg", caption: 'Autumn in Skardu' },
+  { season: 'Winter', file: 'The Frozen Saif Ul Malook Lake.jpg', caption: 'Frozen Saif-ul-Malook' },
+  { season: 'Spring', file: 'Chunda Valley during Apricot Blossom season in Skardu Baltistan.jpg', caption: 'Apricot season, Chunda Valley' },
+  { season: 'Summer', file: 'Jheel (Lake) Saiful Muluk (aa).JPG', caption: 'Saif-ul-Malook' },
+  { season: 'Winter', file: 'Lake Saif-ul-Malook covered with snow.JPG', caption: 'Snow over Saif-ul-Malook' },
+  { season: 'Places', file: 'Passu Cones - Hunza Valley Pakistan.jpg', caption: 'Passu Cones, Hunza' },
+  { season: 'Places', file: 'Nanga Parbat View from Fairy Meadow trek.jpg', caption: 'Nanga Parbat from the Fairy Meadows trek' },
+  { season: 'Places', file: 'K2 View from Concordia.jpg', caption: 'K2 from Concordia' },
+  { season: 'Places', file: 'Cold Desert Skardu Gilgit Baltistan Pakistan.jpg', caption: 'Cold desert, Skardu' },
+  { season: 'Places', file: 'Lower kachura Lake.jpg', caption: 'Lower Kachura Lake' },
+  { season: 'Places', file: 'The Beauty of Kalam.jpg', caption: 'Kalam, Swat' },
+  { season: 'Places', file: 'Hingol National Park, Pakistan.jpg', caption: 'Hingol National Park' },
+  { season: 'Places', file: 'Kund Malir, Balochistan Pakistan.jpg', caption: 'Kund Malir coast' }
+];
+
+// ===== Helpers =====
+const $ = s => document.querySelector(s);
+const commons = 'https://commons.wikimedia.org/wiki/';
+const src = (file, w = 960) => `${commons}Special:FilePath/${encodeURIComponent(file)}?width=${w}`;
+const esc = s => s.replace(/"/g, '&quot;');
+// A photo that fails to load is hidden, leaving the gradient behind it
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.style.visibility = 'hidden'; }, true);
+
+document.querySelectorAll('img[data-file]').forEach(img => img.src = src(img.dataset.file, img.dataset.width));
+
+// ===== Destination cards and details dialog =====
+$('#cards').innerHTML = destinations.map((d, i) => `
+  <article class="reveal photo relative flex min-h-[27rem] items-end overflow-hidden rounded-3xl">
+    <img src="${src(d.file)}" alt="${esc(d.name)}" loading="lazy" class="absolute inset-0">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent"></div>
+    <div class="glass relative m-3 w-full rounded-2xl p-5 text-snow">
+      <span class="rounded-full bg-sand px-3 py-1 text-sm font-bold text-forest">${d.region}</span>
+      <h3 class="mt-3 font-display text-2xl font-bold">${d.name}</h3>
+      <p class="mt-1 text-base">${d.short}</p>
+      <button data-i="${i}" class="mt-4 rounded-full bg-snow px-5 py-2 text-base font-bold text-forest hover:bg-ice">View Details</button>
+    </div>
+  </article>`).join('');
+
+$('#cards').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-i]');
+  if (!btn) return;
+  const d = destinations[btn.dataset.i];
+  $('#mImg').style.visibility = '';
+  $('#mImg').src = src(d.file, 1280);
+  $('#mImg').alt = $('#mTitle').textContent = d.name;
+  $('#mText').textContent = d.short;
+  $('#mInfo').textContent = d.info;
+  $('#modal').showModal();
+});
+
+// ===== Ecosystem tabs (click or arrow keys) =====
+const tabs = $('#tabs');
+tabs.innerHTML = ecosystems.map((e, i) => `<button role="tab" id="tab${i}" aria-controls="panel" class="rounded-full border border-snow/40 px-5 py-2 font-semibold aria-selected:bg-sand aria-selected:text-forest">${e.name}</button>`).join('');
+function selectTab(i) {
+  [...tabs.children].forEach((t, j) => { t.setAttribute('aria-selected', i === j); t.tabIndex = i === j ? 0 : -1; });
+  const e = ecosystems[i];
+  $('#panel').setAttribute('aria-labelledby', 'tab' + i);
+  $('#panel').innerHTML = `
+    <img src="${src(e.file, 1280)}" alt="${esc(e.name)}" loading="lazy" class="fade-in absolute inset-0">
+    <div class="glass fade-in relative m-4 max-w-lg rounded-2xl bg-black/30 p-6">
+      <h3 class="font-display text-3xl font-bold">${e.name}</h3><p class="mt-2">${e.text}</p>
+    </div>`;
+}
+tabs.addEventListener('click', e => { const i = [...tabs.children].indexOf(e.target); if (i >= 0) selectTab(i); });
+tabs.addEventListener('keydown', e => {
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (!step) return;
+  const i = ([...tabs.children].indexOf(document.activeElement) + step + ecosystems.length) % ecosystems.length;
+  selectTab(i); tabs.children[i].focus();
+});
+selectTab(0);
+
+// ===== Masonry gallery with season filter =====
+const shapes = ['aspect-[4/5]', 'aspect-[4/3]', 'aspect-square'];
+function showGallery(season) {
+  $('#masonry').innerHTML = gallery.filter(g => season === 'All' || g.season === season).map((g, i) => `
+    <figure class="fade-in photo relative mb-5 break-inside-avoid overflow-hidden rounded-2xl ${shapes[i % 3]}">
+      <img src="${src(g.file)}" alt="${esc(g.caption)}" loading="lazy" class="transition duration-700 hover:scale-105">
+      <figcaption class="glass absolute inset-x-3 bottom-3 rounded-xl bg-black/30 px-4 py-2 text-base text-snow">${g.season === 'Places' ? '' : `<strong>${g.season}</strong> · `}${g.caption}</figcaption>
+    </figure>`).join('');
+  document.querySelectorAll('#filters button').forEach(b => b.setAttribute('aria-pressed', b.textContent === season));
+}
+$('#filters').innerHTML = ['All', 'Spring', 'Summer', 'Autumn', 'Winter', 'Places'].map(s => `<button class="rounded-full border border-forest px-5 py-2 font-semibold text-forest aria-pressed:bg-forest aria-pressed:text-snow">${s}</button>`).join('');
+$('#filters').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') showGallery(e.target.textContent); });
+showGallery('All');
+
+// ===== Photo credits =====
+const files = new Set([$('#home img').dataset.file, ...[...destinations, ...ecosystems, ...gallery].map(x => x.file)]);
+$('#credits').innerHTML = [...files].map(f => `<li><a class="break-all underline" href="${commons}File:${encodeURIComponent(f.replace(/ /g, '_'))}">${f}</a></li>`).join('');
+
+// ===== Mobile menu =====
+function setMenu(open) { $('#menu').classList.toggle('hidden', !open); $('#menuBtn').setAttribute('aria-expanded', open); }
+$('#menuBtn').addEventListener('click', () => setMenu($('#menu').classList.contains('hidden')));
+$('#menu').addEventListener('click', e => { if (e.target.tagName === 'A') setMenu(false); });
+
+// ===== Newsletter (front end only) =====
+$('#newsletter').addEventListener('submit', e => {
+  e.preventDefault();
+  // TODO: send the address to your email service here
+  $('#formMsg').textContent = 'Signups are not connected yet, so nothing was sent.';
+});
+
+// ===== Fade in on scroll =====
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('fade-in'); io.unobserve(en.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
